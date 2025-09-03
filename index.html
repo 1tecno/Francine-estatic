@@ -1,0 +1,3100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interclasse 2025 - Estatísticas Técnicas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Righteous&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Cores principais */
+            --primary: #4361ee;
+            --secondary: #f72585;
+            --accent: #4cc9f0;
+            --success: #4ade80;
+            --warning: #facc15;
+            --dark: #0f172a;
+            --light: #f1f5f9;
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --card-bg: rgba(15, 23, 42, 0.7);
+            --text-body: 1.1rem;
+            --text-h3: 1.8rem;
+            --text-h4: 1.5rem;
+            --space-3: 1rem;
+            --space-4: 1.5rem;
+            --space-5: 2rem;
+            --space-6: 2.5rem;
+            --space-7: 3rem;
+            --transition: all 0.3s ease;
+            --fair-play-ouro: #FFD700;
+            --fair-play-prata: #C0C0C0;
+            --fair-play-bronze: #CD7F32;
+            --fair-play-vermelho: #FF4444;
+            --neon-glow: 0 0 15px rgba(76, 201, 240, 0.5);
+            --particles-color: rgba(76, 201, 240, 0.3);
+            
+            /* Cores por módulo */
+            --modulo-a: #4361ee;
+            --modulo-b: #f72585;
+            --modulo-c: #7209b7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: var(--light);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 5rem;
+            overflow-x: hidden;
+        }
+
+        /* CABEÇALHO */
+        header {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            position: sticky;
+            top: 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-image {
+            width: 110px;
+            height: 50px;
+            overflow: hidden;
+            box-shadow: var(--neon-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+
+        .logo-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .logo-text {
+            font-family: 'Righteous', cursive;
+            font-size: 1.8rem;
+            background: linear-gradient(to right, var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+            text-shadow: var(--neon-glow);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.2rem;
+        }
+
+        nav ul li a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 0.6rem 1.4rem;
+            border-radius: 15px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            font-size: 1.1rem;
+        }
+
+        nav ul li a.active, 
+        nav ul li a:hover {
+            background: rgba(76, 201, 240, 0.15);
+            color: var(--accent);
+        }
+
+        nav ul li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* SEÇÃO GERAL */
+        .section {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: var(--space-7) var(--space-5);
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: var(--space-7);
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-family: 'Righteous', cursive;
+            font-size: var(--text-h3);
+            margin-bottom: var(--space-3);
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: var(--neon-glow);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* ANIMAÇÃO DE GRADIENTE */
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .section-title h2 {
+            background-size: 300% 300%;
+            animation: gradient 8s ease infinite;
+        }
+
+        /* SISTEMA DE MÓDULOS */
+        .module-tabs {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-3);
+            margin-bottom: var(--space-5);
+            flex-wrap: wrap;
+        }
+
+        .module-tab {
+            background: rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: var(--space-3) var(--space-4);
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            min-width: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+            transform: translateZ(0);
+        }
+
+        .module-tab.active {
+            background: rgba(76, 201, 240, 0.2);
+            color: white;
+            border: none;
+            transform: translateY(-3px) translateZ(10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .module-content {
+            display: none;
+        }
+
+        .module-content.active {
+            display: block;
+        }
+
+        /* TABELA DE ARTILHARIA */
+        .artillery-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            margin-bottom: var(--space-5);
+        }
+
+        .artillery-table th, 
+        .artillery-table td {
+            padding: var(--space-3);
+            text-align: left;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .artillery-table th {
+            background: rgba(76, 201, 240, 0.1);
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .artillery-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .artillery-table tr:hover {
+            background: rgba(76, 201, 240, 0.05);
+        }
+
+        .team-identifier {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+
+        .team-badge {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .action-link {
+            color: var(--accent);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            transition: var(--transition);
+        }
+
+        .action-link:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        /* SISTEMA DE ESTATÍSTICAS TÉCNICAS */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-5);
+            margin-bottom: var(--space-7);
+        }
+
+        .stats-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .stats-header {
+            background: rgba(76, 201, 240, 0.1);
+            padding: var(--space-3);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .stats-content {
+            padding: var(--space-4);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: var(--space-4);
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: var(--space-3);
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .stat-box:hover {
+            transform: translateY(-3px);
+            background: rgba(76, 201, 240, 0.1);
+        }
+
+        .stat-box-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--success);
+            margin-bottom: var(--space-2);
+        }
+
+        .stat-box-label {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* TABELA DE ESTATÍSTICAS */
+        .stats-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .stats-table th, 
+        .stats-table td {
+            padding: var(--space-3);
+            text-align: left;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .stats-table th {
+            background: rgba(76, 201, 240, 0.1);
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .stats-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .stats-table tr:hover {
+            background: rgba(76, 201, 240, 0.05);
+        }
+
+        /* SISTEMA DE ELÊNCOS */
+        .roster-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-5);
+            margin-top: var(--space-7);
+        }
+
+        .roster-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        .roster-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .roster-header {
+            background: rgba(76, 201, 240, 0.1);
+            padding: var(--space-3);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .roster-content {
+            padding: 0;
+        }
+
+        .player-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .player-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            padding: var(--space-3);
+            border-bottom: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .player-item:last-child {
+            border-bottom: none;
+        }
+
+        .player-item:hover {
+            background: rgba(76, 201, 240, 0.05);
+        }
+
+        .player-info {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+
+        .player-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .player-name {
+            font-weight: 500;
+        }
+
+        .player-position {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-left: var(--space-2);
+        }
+
+        .player-goals {
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .player-assists {
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        /* MODALIDADES */
+        .modality-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .modality-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .modality-img::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 50%, rgba(15, 23, 42, 0.9));
+        }
+
+        .modality-content {
+            padding: var(--space-4);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modality-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: var(--space-4);
+            padding-top: var(--space-4);
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* BADGES POR MÓDULO */
+        .badge-modulo-a {
+            background: linear-gradient(135deg, #4361ee, #4cc9f0);
+        }
+
+        .badge-modulo-b {
+            background: linear-gradient(135deg, #f72585, #b5179e);
+        }
+
+        .badge-modulo-c {
+            background: linear-gradient(135deg, #7209b7, #560bad);
+        }
+
+        /* SISTEMA DE FILTROS */
+        .filters-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-3);
+            margin-bottom: var(--space-5);
+            padding: var(--space-4);
+            background: var(--card-bg);
+            border-radius: 15px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+        }
+
+        .filter-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .filter-select {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--light);
+            border: 1px solid var(--glass-border);
+            padding: var(--space-2) var(--space-3);
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* ELEMENTOS DE BRILHO NOS CARDS */
+        .card-glow {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(30deg);
+            transition: 0.5s;
+            pointer-events: none;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .stats-card:hover .card-glow {
+            transform: rotate(60deg);
+        }
+
+        /* SISTEMA DE PARTÍCULAS */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 992px) {
+            header {
+                padding: 0 1rem;
+            }
+            
+            .logo-text {
+                font-size: 1.5rem;
+            }
+            
+            nav ul {
+                gap: 0.8rem;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 0 1rem;
+            }
+            
+            .logo-text {
+                font-size: 1.5rem;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .section {
+                padding: var(--space-5) var(--space-3);
+            }
+            
+            .section-title h2 {
+                font-size: 1.5rem;
+            }
+            
+            .module-tab {
+                min-width: auto;
+                padding: var(--space-3);
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- CABEÇALHO -->
+    <header>
+        <div class="logo">
+            <div class="logo-image">
+                <img src="https://i.imgur.com/7Z6zX9L.png" alt="Logo ECM">
+            </div>
+            <div class="logo-text">INTERCLASSE 2025 - Emilia Cabral Mota</div>
+        </div>
+        <nav>
+            <ul>
+                               <li><a href="#statistics">Estatísticas</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- NOVA SEÇÃO: Estatísticas Técnicas -->
+    <section id="statistics" class="section">
+        <div class="section-title">
+            <h2>Estatísticas Técnicas</h2>
+            <p>Análise detalhada do desempenho dos jogadores e equipes</p>
+        </div>
+        
+        <!-- Filtros de Módulo -->
+        <div class="module-tabs">
+            <button class="module-tab active" data-module="modulo-a">
+                <i class="fas fa-users"></i> Módulo A (6º e 7º)
+            </button>
+            <button class="module-tab" data-module="modulo-b">
+                <i class="fas fa-users"></i> Módulo B (8º e 9º)
+            </button>
+            <button class="module-tab" data-module="modulo-c">
+                <i class="fas fa-users"></i> Módulo C (Ensino Médio)
+            </button>
+        </div>
+        
+        <!-- Conteúdo do Módulo A -->
+        <div class="module-content active" data-module="modulo-a">
+            <!-- Tabela de Artilharia - Módulo A -->
+            <div class="stats-card">
+                <div class="stats-header" style="background: linear-gradient(135deg, var(--modulo-a), #564dc2);">
+                    <i class="fas fa-trophy"></i> Tabela de Artilharia - Módulo A
+                </div>
+                <div class="stats-content">
+                    <div class="filters-container">
+                        <div class="filter-group">
+                            <label class="filter-label" for="filter-team-a">Turma</label>
+                            <select class="filter-select" id="filter-team-a">
+                                <option value="all">Todas as Turmas</option>
+                                <option value="6r">6º Regular</option>
+                                <option value="6i">6º Integral</option>
+                                <option value="7r">7º Regular</option>
+                                <option value="7i">7º Integral</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label" for="filter-sport-a">Modalidade</label>
+                            <select class="filter-select" id="filter-sport-a">
+                                <option value="all">Todas as Modalidades</option>
+                                <option value="futsal">Futsal</option>
+                                <option value="volei">Vôlei</option>
+                                <option value="handball">Líder de torcida</option>
+                                <option value="queimada">Queimada</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label" for="filter-type-a">Tipo</label>
+                            <select class="filter-select" id="filter-type-a">
+                                <option value="all">Todos os Tipos</option>
+                                <option value="gols">Gols</option>
+                                <option value="pontos">Pontos</option>
+                                <option value="vitorias">Vitórias</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div style="overflow-x: auto;">
+                        <table class="artillery-table">
+                            <thead>
+                                <tr>
+                                    <th>Pos</th>
+                                    <th>Jogador</th>
+                                    <th>Turma</th>
+                                    <th>Modalidade</th>
+                                    <th>Gols</th>
+                                    <th>Assistências</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="highlight">
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 8px;">
+                                            <span>1º</span>
+                                            <i class="fas fa-crown" style="color: var(--fair-play-ouro);"></i>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="team-identifier">
+                                            <div class="team-badge badge-modulo-a">
+                                                EM
+                                            </div>
+                                            <span>Emanuel</span>
+                                        </div>
+                                    </td>
+                                    <td>7º Integral</td>
+                                    <td>Futsal</td>
+                                    <td class="player-goals">0</td>
+                                    <td class="player-assists">0</td>
+                                </tr>
+                                <tr>
+                                    <td>2º</td>
+                                    <td>
+                                        <div class="team-identifier">
+                                            <div class="team-badge badge-modulo-a">
+                                                MN
+                                            </div>
+                                            <span>Manuella</span>
+                                        </div>
+                                    </td>
+                                    <td>6º Regular</td>
+                                    <td>futsal</td>
+                                    <td class="player-goals">0</td>
+                                    <td class="player-assists">0</td>
+                                </tr>
+                                <tr>
+                                    <td>3º</td>
+                                    <td>
+                                        <div class="team-identifier">
+                                            <div class="team-badge badge-modulo-a">
+                                                PC
+                                            </div>
+                                            <span>Roni</span>
+                                        </div>
+                                    </td>
+                                    <td>7º Regular</td>
+                                    <td>Futsal</td>
+                                    <td class="player-goals">0</td>
+                                    <td class="player-assists">0</td>
+                                </tr>
+                                <tr>
+                                    <td>4º</td>
+                                    <td>
+                                        <div class="team-identifier">
+                                            <div class="team-badge badge-modulo-a">
+                                                ND
+                                            </div>
+                                            <span>Nicodemos</span>
+                                        </div>
+                                    </td>
+                                    <td>6º Integral</td>
+                                    <td>Futsal</td>
+                                    <td class="player-goals">0</td>
+                                    <td class="player-assists">0</td>
+                                </tr>
+                                <tr>
+                                    <td>5º</td>
+                                    <td>
+                                        <div class="team-identifier">
+                                            <div class="team-badge badge-modulo-a">
+                                                LM
+                                            </div>
+                                            <span>Izabele</span>
+                                        </div>
+                                    </td>
+                                    <td>7º Integral</td>
+                                    <td>Futsal</td>
+                                    <td class="player-goals">0</td>
+                                    <td class="player-assists">0</td>
+                                </tr>
+                                <tr>
+                                    <td>6º</td>
+                                    <td>
+                                        <div class="team-identifier">
+                                            <div class="team-badge badge-modulo-a">
+                                                JM
+                                            </div>
+                                            <span>João Miguel</span>
+                                        </div>
+                                    </td>
+                                    <td>6º Regular</td>
+                                    <td>Futsal</td>
+                                    <td class="player-goals">0</td>
+                                    <td class="player-assists">0</td>
+                                </tr>
+                                <tr>
+                                    <td>7º</td>
+                                    <td>
+                                        <div class="team-identifier">
+                                            <div class="team-badge badge-modulo-a">
+                                                RS
+                                            </div>
+                                            <span>Risia</span>
+                                        </div>
+                                    </td>
+                                    <td>7º Regular</td>
+                                    <td>Futsal</td>
+                                    <td class="player-goals">0</td>
+                                    <td class="player-assists">0</td>
+                                </tr>
+                                <tr>
+                                    <td>8º</td>
+                                    <td>
+                                        <div class="team-identifier">
+                                            <div class="team-badge badge-modulo-a">
+                                                NL
+                                            </div>
+                                            <span>Nicole</span>
+                                        </div>
+                                    </td>
+                                    <td>6º Integral</td>
+                                    <td>Futsal</td>
+                                    <td class="player-goals">0</td>
+                                    <td class="player-assists">0</td>
+                                </tr>
+                                <tr>
+                                    <td>9º</td>
+                                    <td>
+                                        <div class="team-identifier">
+                                            <div class="team-badge badge-modulo-a">
+                                                KD
+                                            </div>
+                                            <span>Kaike Davi</span>
+                                        </div>
+                                    </td>
+                                    <td>7º Integral</td>
+                                    <td>Futsal</td>
+                                    <td class="player-goals">0</td>
+                                    <td class="player-assists">0</td>
+                                </tr>
+                                <tr>
+                                    <td>10º</td>
+                                    <td>
+                                        <div class="team-identifier">
+                                            <div class="team-badge badge-modulo-a">
+                                                EM
+                                            </div>
+                                            <span>Emilia</span>
+                                        </div>
+                                    </td>
+                                    <td>6º Regular</td>
+                                    <td>Futsal</td>
+                                    <td class="player-goals">0</td>
+                                    <td class="player-assists">0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div style="background: rgba(0, 0, 0, 0.15); border-radius: 10px; padding: var(--space-3); margin-top: var(--space-4); border-left: 3px solid var(--modulo-a);">
+                        <div style="display: flex; align-items: center; gap: var(--space-3);">
+                            <div style="width: 14px; height: 14px; border-radius: 50%; background: var(--modulo-a);"></div>
+                            <strong style="color: var(--modulo-a);">Observação:</strong>
+                            <span style="color: rgba(255, 255, 255, 0.9);">A tabela é atualizada diariamente após os jogos. Somente jogadores com 1 partida ou mais partidas disputadas são incluídos.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Estatísticas Técnicas Detalhadas -->
+            <div class="stats-container">
+                <!-- Média de Notas por Jogador -->
+                <div class="stats-card">
+                    <div class="stats-header">
+                        <i class="fas fa-star"></i> Média de Notas por Jogador
+                    </div>
+                    <div class="stats-content">
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-a);">0.0</div>
+                                <div class="stat-box-label">Nome</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-a);">0.0</div>
+                                <div class="stat-box-label">Nome</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-a);">0.0</div>
+                                <div class="stat-box-label">Nome</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-a);">0.0</div>
+                                <div class="stat-box-label">Nome</div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: var(--space-4); background: rgba(0, 0, 0, 0.1); border-radius: 8px; padding: var(--space-3);">
+                            <div style="display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3);">
+                                <div style="width: 14px; height: 14px; border-radius: 50%; background: var(--modulo-a);"></div>
+                                <strong style="color: var(--modulo-a);">Sistema de Notas:</strong>
+                            </div>
+                            <p style="color: rgba(255, 255, 255, 0.85); font-size: 0.95rem; line-height: 1.5;">
+                                As notas são atribuídas por professores e árbitros com base em técnica, disciplina e Fair-Play. A escala vai de 0 a 10, com 7 sendo a nota mínima para aprovação.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Líderes de Assistências -->
+                <div class="stats-card">
+                    <div class="stats-header">
+                        <i class="fas fa-handshake"></i> Líderes de Assistências
+                    </div>
+                    <div class="stats-content">
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-a);">...</div>
+                                <div class="stat-box-label">Nome</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-a);">...</div>
+                                <div class="stat-box-label">Nome</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-a);">...</div>
+                                <div class="stat-box-label">Nome</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-a);">...</div>
+                                <div class="stat-box-label">Nome</div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: var(--space-4);">
+                            <table class="stats-table">
+                                <thead>
+                                    <tr>
+                                        <th>Pos</th>
+                                        <th>Jogador</th>
+                                        <th>Assistências</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1º</td>
+                                        <td>Em andamento...</td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2º</td>
+                                        <td>Em andamento...</td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3º</td>
+                                        <td>Em andamento...</td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>4º</td>
+                                        <td>Em andamento...</td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>5º</td>
+                                        <td>Em andamento...</td>
+                                        <td>0</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Estatísticas dos Goleiros -->
+                <div class="stats-card">
+                    <div class="stats-header">
+                        <i class="fas fa-shield-alt"></i> Estatísticas dos Goleiros
+                    </div>
+                    <div class="stats-content">
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-a);">0%</div>
+                                <div class="stat-box-label">Defesas</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-a);">0</div>
+                                <div class="stat-box-label">Clean Sheets</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-a);">0.0</div>
+                                <div class="stat-box-label">Gols Sofridos</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-a);">0.0</div>
+                                <div class="stat-box-label">Nota Média</div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: var(--space-4);">
+                            <table class="stats-table">
+                                <thead>
+                                    <tr>
+                                        <th>Pos</th>
+                                        <th>Goleiro</th>
+                                        <th>Defesas</th>
+                                        <th>CS</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1º</td>
+                                        <td>Carlos Almeida</td>
+                                        <td>87%</td>
+                                        <td>5</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2º</td>
+                                        <td>Beatriz Lima</td>
+                                        <td>85%</td>
+                                        <td>4</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3º</td>
+                                        <td>Lucas Fernandes</td>
+                                        <td>82%</td>
+                                        <td>3</td>
+                                    </tr>
+                                    <tr>
+                                        <td>4º</td>
+                                        <td>Juliana Costa</td>
+                                        <td>80%</td>
+                                        <td>2</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Elencos por Turma -->
+            <div class="roster-container">
+                <!-- Elenco 6º Regular -->
+                <div class="roster-card">
+                    <div class="roster-header" style="background: linear-gradient(135deg, #4361ee, #564dc2);">
+                        <i class="fas fa-futbol"></i> 6º Regular - Futsal
+                    </div>
+                    <div class="roster-content">
+                        <ul class="player-list">
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-a">MA</div>
+                                    <div>
+                                        <span class="player-name">Mariana Andrade</span>
+                                        <span class="player-position">Atacante</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">32</div>
+                                <div class="player-assists">8</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-a">JP</div>
+                                    <div>
+                                        <span class="player-name">João Pedro</span>
+                                        <span class="player-position">Meio-Campo</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">16</div>
+                                <div class="player-assists">4</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-a">FC</div>
+                                    <div>
+                                        <span class="player-name">Felipe Carvalho</span>
+                                        <span class="player-position">Defensor</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">5</div>
+                                <div class="player-assists">2</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-a">VS</div>
+                                    <div>
+                                        <span class="player-name">Vitória Souza</span>
+                                        <span class="player-position">Atacante</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">12</div>
+                                <div class="player-assists">3</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-a">CA</div>
+                                    <div>
+                                        <span class="player-name">Carlos Almeida</span>
+                                        <span class="player-position">Goleiro</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">1</div>
+                            </li>
+                            <li class="player-item" style="background: rgba(0, 0, 0, 0.1);">
+                                <div class="player-info">
+                                    <div class="player-badge" style="background: linear-gradient(135deg, #e63946, #ff6b6b);">RS</div>
+                                    <div>
+                                        <span class="player-name">Rafael Silva</span>
+                                        <span class="player-position">Reserva</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">8</div>
+                                <div class="player-assists">2</div>
+                            </li>
+                            <li class="player-item" style="background: rgba(0, 0, 0, 0.1);">
+                                <div class="player-info">
+                                    <div class="player-badge" style="background: linear-gradient(135deg, #e63946, #ff6b6b);">ML</div>
+                                    <div>
+                                        <span class="player-name">Miguel Lima</span>
+                                        <span class="player-position">Reserva</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">3</div>
+                                <div class="player-assists">1</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Elenco 6º Integral -->
+                <div class="roster-card">
+                    <div class="roster-header" style="background: linear-gradient(135deg, #4361ee, #564dc2);">
+                        <i class="fas fa-futbol"></i> 6º Integral - Futsal
+                    </div>
+                    <div class="roster-content">
+                        <ul class="player-list">
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-a">AS</div>
+                                    <div>
+                                        <span class="player-name">Ana Silva</span>
+                                        <span class="player-position">Atacante</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">27</div>
+                                <div class="player-assists">10</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-a">TB</div>
+                                    <div>
+                                        <span class="player-name">Thiago Barros</span>
+                                        <span class="player-position">Meio-Campo</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">20</div>
+                                <div class="player-assists">9</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-a">PC</div>
+                                    <div>
+                                        <span class="player-name">Paula Castro</span>
+                                        <span class="player-position">Defensor</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">8</div>
+                                <div class="player-assists">5</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-a">MF</div>
+                                    <div>
+                                        <span class="player-name">Matheus Ferreira</span>
+                                        <span class="player-position">Atacante</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">15</div>
+                                <div class="player-assists">6</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-a">JC</div>
+                                    <div>
+                                        <span class="player-name">Juliana Costa</span>
+                                        <span class="player-position">Goleiro</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">0</div>
+                            </li>
+                            <li class="player-item" style="background: rgba(0, 0, 0, 0.1);">
+                                <div class="player-info">
+                                    <div class="player-badge" style="background: linear-gradient(135deg, #e63946, #ff6b6b);">RG</div>
+                                    <div>
+                                        <span class="player-name">Rodrigo Gomes</span>
+                                        <span class="player-position">Reserva</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">7</div>
+                                <div class="player-assists">3</div>
+                            </li>
+                            <li class="player-item" style="background: rgba(0, 0, 0, 0.1);">
+                                <div class="player-info">
+                                    <div class="player-badge" style="background: linear-gradient(135deg, #e63946, #ff6b6b);">ES</div>
+                                    <div>
+                                        <span class="player-name">Eduardo Santos</span>
+                                        <span class="player-position">Reserva</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">4</div>
+                                <div class="player-assists">1</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Elenco 7º Regular -->
+                <div class="roster-card">
+                    <div class="roster-header" style="background: linear-gradient(135deg, #4361ee, #564dc2);">
+                        <i class="fas fa-futbol"></i> 7º Regular - Futsal
+                    </div>
+                    <div class="roster-content">
+                        <ul class="player-list">
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-a">PC</div>
+                                    <div>
+                                        <span class="player-name">Pedro Costa</span>
+                                        <span class="player-position">Atacante</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">29</div>
+                                <div class="player-assists">15</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-a">FM</div>
+                                    <div>
+                                        <span class="player-name">Fernanda Martins</span>
+                                        <span class="player-position">Meio-Campo</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">22</div>
+                                <div class="player-assists">18</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-a">RL</div>
+                                    <div>
+                                        <span class="player-name">Ricardo Lima</span>
+                                        <span class="player-position">Defensor</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">6</div>
+                                <div class="player-assists">3</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-a">SS</div>
+                                    <div>
+                                        <span class="player-name">Sofia Souza</span>
+                                        <span class="player-position">Atacante</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">14</div>
+                                <div class="player-assists">7</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-a">LF</div>
+                                    <div>
+                                        <span class="player-name">Lucas Fernandes</span>
+                                        <span class="player-position">Goleiro</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">0</div>
+                            </li>
+                            <li class="player-item" style="background: rgba(0, 0, 0, 0.1);">
+                                <div class="player-info">
+                                    <div class="player-badge" style="background: linear-gradient(135deg, #e63946, #ff6b6b);">VS</div>
+                                    <div>
+                                        <span class="player-name">Vitor Silva</span>
+                                        <span class="player-position">Reserva</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">9</div>
+                                <div class="player-assists">4</div>
+                            </li>
+                            <li class="player-item" style="background: rgba(0, 0, 0, 0.1);">
+                                <div class="player-info">
+                                    <div class="player-badge" style="background: linear-gradient(135deg, #e63946, #ff6b6b);">MP</div>
+                                    <div>
+                                        <span class="player-name">Maria Pereira</span>
+                                        <span class="player-position">Reserva</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">5</div>
+                                <div class="player-assists">2</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Elenco 7º Integral -->
+                <div class="roster-card">
+                    <div class="roster-header" style="background: linear-gradient(135deg, #4361ee, #564dc2);">
+                        <i class="fas fa-futbol"></i> 7º Integral - Futsal
+                    </div>
+                    <div class="roster-content">
+                        <ul class="player-list">
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-a">YS</div>
+                                    <div>
+                                        <span class="player-name">Yago Soares</span>
+                                        <span class="player-position">Atacante</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">38</div>
+                                <div class="player-assists">12</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-a">LM</div>
+                                    <div>
+                                        <span class="player-name">Laura Mendes</span>
+                                        <span class="player-position">Meio-Campo</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">25</div>
+                                <div class="player-assists">7</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-a">CF</div>
+                                    <div>
+                                        <span class="player-name">Carlos Ferreira</span>
+                                        <span class="player-position">Defensor</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">7</div>
+                                <div class="player-assists">4</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-a">SO</div>
+                                    <div>
+                                        <span class="player-name">Sofia Oliveira</span>
+                                        <span class="player-position">Atacante</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">18</div>
+                                <div class="player-assists">6</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-a">BL</div>
+                                    <div>
+                                        <span class="player-name">Beatriz Lima</span>
+                                        <span class="player-position">Goleiro</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">1</div>
+                            </li>
+                            <li class="player-item" style="background: rgba(0, 0, 0, 0.1);">
+                                <div class="player-info">
+                                    <div class="player-badge" style="background: linear-gradient(135deg, #e63946, #ff6b6b);">RG</div>
+                                    <div>
+                                        <span class="player-name">Rafael Gomes</span>
+                                        <span class="player-position">Reserva</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">11</div>
+                                <div class="player-assists">5</div>
+                            </li>
+                            <li class="player-item" style="background: rgba(0, 0, 0, 0.1);">
+                                <div class="player-info">
+                                    <div class="player-badge" style="background: linear-gradient(135deg, #e63946, #ff6b6b);">JS</div>
+                                    <div>
+                                        <span class="player-name">Julia Santos</span>
+                                        <span class="player-position">Reserva</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">6</div>
+                                <div class="player-assists">3</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Conteúdo do Módulo B -->
+        <div class="module-content" data-module="modulo-b">
+            <!-- Tabela de Artilharia - Módulo B -->
+            <div class="stats-card">
+                <div class="stats-header" style="background: linear-gradient(135deg, var(--modulo-b), #b5179e);">
+                    <i class="fas fa-trophy"></i> Tabela de Artilharia - Módulo B
+                </div>
+                <div class="stats-content">
+                    <div class="filters-container">
+                        <div class="filter-group">
+                            <label class="filter-label" for="filter-team-b">Turma</label>
+                            <select class="filter-select" id="filter-team-b">
+                                <option value="all">Todas as Turmas</option>
+                                <option value="8r">8º Regular</option>
+                                <option value="8i">8º Integral FORA</option>
+                                <option value="9r">9º Regular</option>
+                                <option value="9i">9º Integral</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label" for="filter-sport-b">Modalidade</label>
+                            <select class="filter-select" id="filter-sport-b">
+                                <option value="all">Todas as Modalidades</option>
+                                <option value="futsal">Futsal</option>
+                                <option value="volei">Vôlei</option>
+                                <option value="líder de torcida">Líder de Torcida</option>
+                                <option value="queimada">Queimada</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label" for="filter-type-b">Tipo</label>
+                            <select class="filter-select" id="filter-type-b">
+                                <option value="all">Todos os Tipos</option>
+                                <option value="gols">Gols</option>
+                                <option value="pontos">Pontos</option>
+                                <option value="vitorias">Vitórias</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div style="overflow-x: auto;">
+                        <table class="artillery-table">
+                            <thead>
+                                <tr>
+                                    <th>Pos</th>
+                                    <th>Jogador</th>
+                                    <th>Turma</th>
+                                    <th>Modalidade</th>
+                                    <th>Gols</th>
+                                    <th>Assistências</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="highlight">
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 8px;">
+                                            <span>1º</span>
+                                            <i class="fas fa-crown" style="color: var(--fair-play-ouro);"></i>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="team-identifier">
+                                            <div class="team-badge badge-modulo-b">
+                                                KK
+                                            </div>
+                                            <span>Kaike</span>
+                                        </div>
+                                    </td>
+                                    <td>8º Regular</td>
+                                    <td>Futsal</td>
+                                    <td class="player-goals">0</td>
+                                    <td class="player-assists">0</td>
+                                </tr>
+                                <tr>
+                                    <td>2º</td>
+                                    <td>
+                                        <div class="team-identifier">
+                                            <div class="team-badge badge-modulo-b">
+                                                KN
+                                            </div>
+                                            <span>Kauany</span>
+                                        </div>
+                                    </td>
+                                    <td>9º Integral</td>
+                                    <td>Futsal</td>
+                                    <td class="player-goals">0</td>
+                                    <td class="player-assists">0</td>
+                                </tr>
+                                <tr>
+                                    <td>3º</td>
+                                    <td>
+                                        <div class="team-identifier">
+                                            <div class="team-badge badge-modulo-b">
+                                                LR
+                                            </div>
+                                            <span>Laira</span>
+                                        </div>
+                                    </td>
+                                    <td>8º Regular</td>
+                                    <td>Handball</td>
+                                    <td class="player-goals">0</td>
+                                    <td class="player-assists">0</td>
+                                </tr>
+                                <tr>
+                                    <td>4º</td>
+                                    <td>
+                                        <div class="team-identifier">
+                                            <div class="team-badge badge-modulo-b">
+                                                SM
+                                            </div>
+                                            <span>Samuel</span>
+                                        </div>
+                                    </td>
+                                    <td>9º Regular</td>
+                                    <td>Futsal</td>
+                                    <td class="player-goals">0</td>
+                                    <td class="player-assists">0</td>
+                                </tr>
+                                <tr>
+                                    <td>5º</td>
+                                    <td>
+                                        <div class="team-identifier">
+                                            <div class="team-badge badge-modulo-b">
+                                                PB
+                                            </div>
+                                            <span>Pablin FORA</span>
+                                        </div>
+                                    </td>
+                                    <td>8º Regular</td>
+                                    <td>Futsal</td>
+                                    <td class="player-goals">0</td>
+                                    <td class="player-assists">0</td>
+                                </tr>
+                                <tr>
+                                    <td>6º</td>
+                                    <td>
+                                        <div class="team-identifier">
+                                            <div class="team-badge badge-modulo-b">
+                                                LC
+                                            </div>
+                                            <span>Lucas </span>
+                                        </div>
+                                    </td>
+                                    <td>9º Integral</td>
+                                    <td>Queimada</td>
+                                    <td class="player-goals">0</td>
+                                    <td class="player-assists">0</td>
+                                </tr>
+                                <tr>
+                                    <td>7º</td>
+                                    <td>
+                                        <div class="team-identifier">
+                                            <div class="team-badge badge-modulo-b">
+                                                LV
+                                            </div>
+                                            <span>Lavinya</span>
+                                        </div>
+                                    </td>
+                                    <td>9º Regular</td>
+                                    <td>Futsal</td>
+                                    <td class="player-goals">0</td>
+                                    <td class="player-assists">0</td>
+                                </tr>
+                                <tr>
+                                    <td>8º</td>
+                                    <td>
+                                        <div class="team-identifier">
+                                            <div class="team-badge badge-modulo-b">
+                                                LN
+                                            </div>
+                                            <span>Luana</span>
+                                        </div>
+                                    </td>
+                                    <td>9º Regular</td>
+                                    <td>Futsal</td>
+                                    <td class="player-goals">0</td>
+                                    <td class="player-assists">0</td>
+                                </tr>
+                                <tr>
+                                    <td>9º</td>
+                                    <td>
+                                        <div class="team-identifier">
+                                            <div class="team-badge badge-modulo-b">
+                                                NC
+                                            </div>
+                                            <span>Nicolas</span>
+                                        </div>
+                                    </td>
+                                    <td>8º Regular</td>
+                                    <td>Futsal</td>
+                                    <td class="player-goals">0</td>
+                                    <td class="player-assists">0</td>
+                                </tr>
+                                <tr>
+                                    <td>10º</td>
+                                    <td>
+                                        <div class="team-identifier">
+                                            <div class="team-badge badge-modulo-b">
+                                                AL
+                                            </div>
+                                            <span>Ana Laura</span>
+                                        </div>
+                                    </td>
+                                    <td>9º Integral</td>
+                                    <td>Futsal</td>
+                                    <td class="player-goals">0</td>
+                                    <td class="player-assists">0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div style="background: rgba(0, 0, 0, 0.15); border-radius: 10px; padding: var(--space-3); margin-top: var(--space-4); border-left: 3px solid var(--modulo-b);">
+                        <div style="display: flex; align-items: center; gap: var(--space-3);">
+                            <div style="width: 14px; height: 14px; border-radius: 50%; background: var(--modulo-b);"></div>
+                            <strong style="color: var(--modulo-b);">Observação:</strong>
+                            <span style="color: rgba(255, 255, 255, 0.9);">A tabela é atualizada diariamente após os jogos. Somente jogadores com 1 ou mais partidas disputadas são incluídos.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Estatísticas Técnicas Detalhadas -->
+            <div class="stats-container">
+                <!-- Média de Notas por Jogador -->
+                <div class="stats-card">
+                    <div class="stats-header">
+                        <i class="fas fa-star"></i> Média de Notas por Jogador
+                    </div>
+                    <div class="stats-content">
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-b);">0.0</div>
+                                <div class="stat-box-label">Nome</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-b);">0.0</div>
+                                <div class="stat-box-label">Nome</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-b);">0.0</div>
+                                <div class="stat-box-label">Nome</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-b);">0.0</div>
+                                <div class="stat-box-label">Nome</div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: var(--space-4); background: rgba(0, 0, 0, 0.1); border-radius: 8px; padding: var(--space-3);">
+                            <div style="display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3);">
+                                <div style="width: 14px; height: 14px; border-radius: 50%; background: var(--modulo-b);"></div>
+                                <strong style="color: var(--modulo-b);">Sistema de Notas:</strong>
+                            </div>
+                            <p style="color: rgba(255, 255, 255, 0.85); font-size: 0.95rem; line-height: 1.5;">
+                                As notas são atribuídas por professores e árbitros com base em técnica, disciplina e Fair-Play. A escala vai de 0 a 10, com 7 sendo a nota mínima para aprovação.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Líderes de Assistências -->
+                <div class="stats-card">
+                    <div class="stats-header">
+                        <i class="fas fa-handshake"></i> Líderes de Assistências
+                    </div>
+                    <div class="stats-content">
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-b);">...</div>
+                                <div class="stat-box-label">Nome</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-b);">...</div>
+                                <div class="stat-box-label">Nome</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-b);">...</div>
+                                <div class="stat-box-label">Nome</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-b);">...</div>
+                                <div class="stat-box-label">Nome</div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: var(--space-4);">
+                            <table class="stats-table">
+                                <thead>
+                                    <tr>
+                                        <th>Pos</th>
+                                        <th>Jogador</th>
+                                        <th>Assistências</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1º</td>
+                                        <td>Nicolas</td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2º</td>
+                                        <td>Giovanna</td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3º</td>
+                                        <td>Andre</td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>4º</td>
+                                        <td>Thainan</td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>5º</td>
+                                        <td>Ana</td>
+                                        <td>0</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Estatísticas dos Goleiros -->
+                <div class="stats-card">
+                    <div class="stats-header">
+                        <i class="fas fa-shield-alt"></i> Estatísticas dos Goleiros
+                    </div>
+                    <div class="stats-content">
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-b);">0%</div>
+                                <div class="stat-box-label">Defesas</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-b);">0</div>
+                                <div class="stat-box-label">Clean Sheets</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-b);">0.0</div>
+                                <div class="stat-box-label">Gols Sofridos</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-b);">0.0</div>
+                                <div class="stat-box-label">Nota Média</div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: var(--space-4);">
+                            <table class="stats-table">
+                                <thead>
+                                    <tr>
+                                        <th>Pos</th>
+                                        <th>Goleiro</th>
+                                        <th>Defesas</th>
+                                        <th>CS</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1º</td>
+                                        <td>Na procura</td>
+                                        <td>0%</td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2º</td>
+                                        <td>Na procura</td>
+                                        <td>0%</td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3º</td>
+                                        <td>Na procura</td>
+                                        <td>0%</td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>4º</td>
+                                        <td>Na procura</td>
+                                        <td>0%</td>
+                                        <td>0</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Elencos por Turma -->
+            <div class="roster-container">
+                <!-- Elenco 8º Regular -->
+                <div class="roster-card">
+                    <div class="roster-header" style="background: linear-gradient(135deg, #f72585, #b5179e);">
+                        <i class="fas fa-futbol"></i> 8º Regular - Futsal
+                    </div>
+                    <div class="roster-content">
+                        <ul class="player-list">
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-b">GV</div>
+                                    <div>
+                                        <span class="player-name">Gabriel Vieira</span>
+                                        <span class="player-position">Atacante</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">42</div>
+                                <div class="player-assists">14</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-b">AP</div>
+                                    <div>
+                                        <span class="player-name">Amanda Pereira</span>
+                                        <span class="player-position">Meio-Campo</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">28</div>
+                                <div class="player-assists">9</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-b">RF</div>
+                                    <div>
+                                        <span class="player-name">Ricardo Ferreira</span>
+                                        <span class="player-position">Defensor</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">7</div>
+                                <div class="player-assists">3</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-b">TG</div>
+                                    <div>
+                                        <span class="player-name">Thiago Gonçalves</span>
+                                        <span class="player-position">Atacante</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">20</div>
+                                <div class="player-assists">8</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-b">DA</div>
+                                    <div>
+                                        <span class="player-name">Daniel Alves</span>
+                                        <span class="player-position">Goleiro</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">1</div>
+                            </li>
+                            <li class="player-item" style="background: rgba(0, 0, 0, 0.1);">
+                                <div class="player-info">
+                                    <div class="player-badge" style="background: linear-gradient(135deg, #e63946, #ff6b6b);">FS</div>
+                                    <div>
+                                        <span class="player-name">Felipe Souza</span>
+                                        <span class="player-position">Reserva</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">12</div>
+                                <div class="player-assists">5</div>
+                            </li>
+                            <li class="player-item" style="background: rgba(0, 0, 0, 0.1);">
+                                <div class="player-info">
+                                    <div class="player-badge" style="background: linear-gradient(135deg, #e63946, #ff6b6b);">MS</div>
+                                    <div>
+                                        <span class="player-name">Miguel Souza</span>
+                                        <span class="player-position">Reserva</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">6</div>
+                                <div class="player-assists">2</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Elenco 8º Integral -->
+                <div class="roster-card">
+                    <div class="roster-header" style="background: linear-gradient(135deg, #f72585, #b5179e);">
+                        <i class="fas fa-futbol"></i> 8º Integral - Futsal
+                    </div>
+                    <div class="roster-content">
+                        <ul class="player-list">
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-b">CM</div>
+                                    <div>
+                                        <span class="player-name">Carolina Mendes</span>
+                                        <span class="player-position">Atacante</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">33</div>
+                                <div class="player-assists">18</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-b">FS</div>
+                                    <div>
+                                        <span class="player-name">Felipe Souza</span>
+                                        <span class="player-position">Meio-Campo</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">24</div>
+                                <div class="player-assists">20</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-b">PS</div>
+                                    <div>
+                                        <span class="player-name">Patrícia Silva</span>
+                                        <span class="player-position">Defensor</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">9</div>
+                                <div class="player-assists">6</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-b">VS</div>
+                                    <div>
+                                        <span class="player-name">Vitor Santos</span>
+                                        <span class="player-position">Atacante</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">17</div>
+                                <div class="player-assists">8</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-b">IS</div>
+                                    <div>
+                                        <span class="player-name">Isabella Santos</span>
+                                        <span class="player-position">Goleiro</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">0</div>
+                            </li>
+                            <li class="player-item" style="background: rgba(0, 0, 0, 0.1);">
+                                <div class="player-info">
+                                    <div class="player-badge" style="background: linear-gradient(135deg, #e63946, #ff6b6b);">RG</div>
+                                    <div>
+                                        <span class="player-name">Rafael Gomes</span>
+                                        <span class="player-position">Reserva</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">10</div>
+                                <div class="player-assists">4</div>
+                            </li>
+                            <li class="player-item" style="background: rgba(0, 0, 0, 0.1);">
+                                <div class="player-info">
+                                    <div class="player-badge" style="background: linear-gradient(135deg, #e63946, #ff6b6b);">ES</div>
+                                    <div>
+                                        <span class="player-name">Eduardo Silva</span>
+                                        <span class="player-position">Reserva</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">5</div>
+                                <div class="player-assists">2</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Elenco 9º Regular -->
+                <div class="roster-card">
+                    <div class="roster-header" style="background: linear-gradient(135deg, #f72585, #b5179e);">
+                        <i class="fas fa-futbol"></i> 9º Regular - Futsal
+                    </div>
+                    <div class="roster-content">
+                        <ul class="player-list">
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-b">JM</div>
+                                    <div>
+                                        <span class="player-name">João Miguel</span>
+                                        <span class="player-position">Atacante</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">30</div>
+                                <div class="player-assists">12</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-b">BR</div>
+                                    <div>
+                                        <span class="player-name">Beatriz Rocha</span>
+                                        <span class="player-position">Meio-Campo</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">22</div>
+                                <div class="player-assists">11</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-b">CL</div>
+                                    <div>
+                                        <span class="player-name">Carlos Lima</span>
+                                        <span class="player-position">Defensor</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">8</div>
+                                <div class="player-assists">4</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-b">MF</div>
+                                    <div>
+                                        <span class="player-name">Mariana Ferreira</span>
+                                        <span class="player-position">Atacante</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">15</div>
+                                <div class="player-assists">7</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-b">MC</div>
+                                    <div>
+                                        <span class="player-name">Mariana Costa</span>
+                                        <span class="player-position">Goleiro</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">0</div>
+                            </li>
+                            <li class="player-item" style="background: rgba(0, 0, 0, 0.1);">
+                                <div class="player-info">
+                                    <div class="player-badge" style="background: linear-gradient(135deg, #e63946, #ff6b6b);">VS</div>
+                                    <div>
+                                        <span class="player-name">Vitor Silva</span>
+                                        <span class="player-position">Reserva</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">9</div>
+                                <div class="player-assists">4</div>
+                            </li>
+                            <li class="player-item" style="background: rgba(0, 0, 0, 0.1);">
+                                <div class="player-info">
+                                    <div class="player-badge" style="background: linear-gradient(135deg, #e63946, #ff6b6b);">MP</div>
+                                    <div>
+                                        <span class="player-name">Maria Pereira</span>
+                                        <span class="player-position">Reserva</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">5</div>
+                                <div class="player-assists">2</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Elenco 9º Integral -->
+                <div class="roster-card">
+                    <div class="roster-header" style="background: linear-gradient(135deg, #f72585, #b5179e);">
+                        <i class="fas fa-futbol"></i> 9º Integral - Futsal
+                    </div>
+                    <div class="roster-content">
+                        <ul class="player-list">
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-b">RS</div>
+                                    <div>
+                                        <span class="player-name">Rafael Silva</span>
+                                        <span class="player-position">Atacante</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">36</div>
+                                <div class="player-assists">10</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-b">LM</div>
+                                    <div>
+                                        <span class="player-name">Lucas Martins</span>
+                                        <span class="player-position">Meio-Campo</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">26</div>
+                                <div class="player-assists">7</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-b">CF</div>
+                                    <div>
+                                        <span class="player-name">Carlos Ferreira</span>
+                                        <span class="player-position">Defensor</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">7</div>
+                                <div class="player-assists">4</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-b">CC</div>
+                                    <div>
+                                        <span class="player-name">Camila Costa</span>
+                                        <span class="player-position">Atacante</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">18</div>
+                                <div class="player-assists">6</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-b">HS</div>
+                                    <div>
+                                        <span class="player-name">Henrique Silva</span>
+                                        <span class="player-position">Goleiro</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">1</div>
+                            </li>
+                            <li class="player-item" style="background: rgba(0, 0, 0, 0.1);">
+                                <div class="player-info">
+                                    <div class="player-badge" style="background: linear-gradient(135deg, #e63946, #ff6b6b);">RG</div>
+                                    <div>
+                                        <span class="player-name">Rafael Gomes</span>
+                                        <span class="player-position">Reserva</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">11</div>
+                                <div class="player-assists">5</div>
+                            </li>
+                            <li class="player-item" style="background: rgba(0, 0, 0, 0.1);">
+                                <div class="player-info">
+                                    <div class="player-badge" style="background: linear-gradient(135deg, #e63946, #ff6b6b);">JS</div>
+                                    <div>
+                                        <span class="player-name">Julia Santos</span>
+                                        <span class="player-position">Reserva</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">6</div>
+                                <div class="player-assists">3</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Conteúdo do Módulo C -->
+        <div class="module-content" data-module="modulo-c">
+            <!-- Tabela de Artilharia - Módulo C -->
+            <div class="stats-card">
+                <div class="stats-header" style="background: linear-gradient(135deg, var(--modulo-c), #560bad);">
+                    <i class="fas fa-trophy"></i> Tabela de Artilharia - Módulo C
+                </div>
+                <div class="stats-content">
+                    <div class="filters-container">
+                        <div class="filter-group">
+                            <label class="filter-label" for="filter-team-c">Turma</label>
+                            <select class="filter-select" id="filter-team-c">
+                                <option value="all">Todas as Turmas</option>
+                                <option value="1t">1º Técnico</option>
+                                <option value="1t">1º Regular</option>  
+                                <option value="2t">2º Reg/Téc</option>
+                                <option value="3r">3º Regular</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label" for="filter-sport-c">Modalidade</label>
+                            <select class="filter-select" id="filter-sport-c">
+                                <option value="all">Todas as Modalidades</option>
+                                <option value="futsal">Futsal</option>
+                                <option value="volei">Vôlei Masculino</option>
+                                <option value="volei misto">Vôlei Misto</option>                                
+                                <option value="handball">Handball</option>
+                                <option value="queimada">Queimada</option>
+                                <option value="líder de torcida">Líder de Torcida</option>                                
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label" for="filter-type-c">Tipo</label>
+                            <select class="filter-select" id="filter-type-c">
+                                <option value="all">Todos os Tipos</option>
+                                <option value="gols">Gols</option>
+                                <option value="pontos">Pontos</option>
+                                <option value="vitorias">Vitórias</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div style="overflow-x: auto;">
+                        <table class="artillery-table">
+                            <thead>
+                                <tr>
+                                    <th>Pos</th>
+                                    <th>Jogador</th>
+                                    <th>Turma</th>
+                                    <th>Modalidade</th>
+                                    <th>Gols</th>
+                                    <th>Assistências</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="highlight">
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 8px;">
+                                            <span>1º</span>
+                                            <i class="fas fa-crown" style="color: var(--fair-play-ouro);"></i>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="team-identifier">
+                                            <div class="team-badge badge-modulo-c">
+                                                YG
+                                            </div>
+                                            <span>Yago</span>
+                                        </div>
+                                    </td>
+                                    <td>2º Téc/Reg</td>
+                                    <td>Futsal</td>
+                                    <td class="player-goals">0</td>
+                                    <td class="player-assists">0</td>
+                                </tr>
+                                <tr>
+                                    <td>2º</td>
+                                    <td>
+                                        <div class="team-identifier">
+                                            <div class="team-badge badge-modulo-c">
+                                                GV
+                                            </div>
+                                            <span>Gustavo</span>
+                                        </div>
+                                    </td>
+                                    <td>2º Reg/Téc</td>
+                                    <td>Futsal</td>
+                                    <td class="player-goals">0</td>
+                                    <td class="player-assists">0</td>
+                                </tr>
+                                <tr>
+                                    <td>3º</td>
+                                    <td>
+                                        <div class="team-identifier">
+                                            <div class="team-badge badge-modulo-c">
+                                                GT
+                                            </div>
+                                            <span>Gustavo</span>
+                                        </div>
+                                    </td>
+                                    <td>3º Regular</td>
+                                    <td>Futsal</td>
+                                    <td class="player-goals">0</td>
+                                    <td class="player-assists">0</td>
+                                </tr>
+                                <tr>
+                                    <td>4º</td>
+                                    <td>
+                                        <div class="team-identifier">
+                                            <div class="team-badge badge-modulo-c">
+                                                MG
+                                            </div>
+                                            <span>Miguel</span>
+                                        </div>
+                                    </td>
+                                    <td>1º Técnico</td>
+                                    <td>Futsal</td>
+                                    <td class="player-goals">0</td>
+                                    <td class="player-assists">0</td>
+                                </tr>
+                                <tr>
+                                    <td>5º</td>
+                                    <td>
+                                        <div class="team-identifier">
+                                            <div class="team-badge badge-modulo-c">
+                                                KV
+                                            </div>
+                                            <span>Keivin</span>
+                                        </div>
+                                    </td>
+                                    <td>1º Regular</td>
+                                    <td>Futsal</td>
+                                    <td class="player-goals">0</td>
+                                    <td class="player-assists">0</td>
+                                </tr>
+                                <tr>
+                                    <td>6º</td>
+                                    <td>
+                                        <div class="team-identifier">
+                                            <div class="team-badge badge-modulo-c">
+                                                RF
+                                            </div>
+                                            <span>Rafael</span>
+                                        </div>
+                                    </td>
+                                    <td>3º Regular</td>
+                                    <td>Futsal</td>
+                                    <td class="player-goals">0</td>
+                                    <td class="player-assists">0</td>
+                                </tr>
+                                <tr>
+                                    <td>7º</td>
+                                    <td>
+                                        <div class="team-identifier">
+                                            <div class="team-badge badge-modulo-c">
+                                                AD
+                                            </div>
+                                            <span>Andre</span>
+                                        </div>
+                                    </td>
+                                    <td>1º Técnico</td>
+                                    <td>Futsal</td>
+                                    <td class="player-goals">0</td>
+                                    <td class="player-assists">0</td>
+                                </tr>
+                                <tr>
+                                    <td>8º</td>
+                                    <td>
+                                        <div class="team-identifier">
+                                            <div class="team-badge badge-modulo-c">
+                                                JN
+                                            </div>
+                                            <span>Junior</span>
+                                        </div>
+                                    </td>
+                                    <td>2º Reg/Téc</td>
+                                    <td>Futsal</td>
+                                    <td class="player-goals">0</td>
+                                    <td class="player-assists">0</td>
+                                </tr>
+                                <tr>
+                                    <td>9º</td>
+                                    <td>
+                                        <div class="team-identifier">
+                                            <div class="team-badge badge-modulo-c">
+                                                JS
+                                            </div>
+                                            <span>José</span>
+                                        </div>
+                                    </td>
+                                    <td>3º Regular</td>
+                                    <td>Futsal</td>
+                                    <td class="player-goals">0</td>
+                                    <td class="player-assists">0</td>
+                                </tr>
+                                <tr>
+                                    <td>10º</td>
+                                    <td>
+                                        <div class="team-identifier">
+                                            <div class="team-badge badge-modulo-c">
+                                                LS
+                                            </div>
+                                            <span>Luis</span>
+                                        </div>
+                                    </td>
+                                    <td>1º Regular</td>
+                                    <td>Futsal</td>
+                                    <td class="player-goals">0</td>
+                                    <td class="player-assists">0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div style="background: rgba(0, 0, 0, 0.15); border-radius: 10px; padding: var(--space-3); margin-top: var(--space-4); border-left: 3px solid var(--modulo-c);">
+                        <div style="display: flex; align-items: center; gap: var(--space-3);">
+                            <div style="width: 14px; height: 14px; border-radius: 50%; background: var(--modulo-c);"></div>
+                            <strong style="color: var(--modulo-c);">Observação:</strong>
+                            <span style="color: rgba(255, 255, 255, 0.9);">A tabela é atualizada diariamente após os jogos. Somente jogadores com 1 partida ou mais partidas disputadas são incluídos.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Estatísticas Técnicas Detalhadas -->
+            <div class="stats-container">
+                <!-- Média de Notas por Jogador -->
+                <div class="stats-card">
+                    <div class="stats-header">
+                        <i class="fas fa-star"></i> Média de Notas por Jogador
+                    </div>
+                    <div class="stats-content">
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-c);">0.0</div>
+                                <div class="stat-box-label">Nome</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-c);">0.0</div>
+                                <div class="stat-box-label">Nome</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-c);">0.0</div>
+                                <div class="stat-box-label">Nome</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-c);">0.0</div>
+                                <div class="stat-box-label">Nome</div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: var(--space-4); background: rgba(0, 0, 0, 0.1); border-radius: 8px; padding: var(--space-3);">
+                            <div style="display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3);">
+                                <div style="width: 14px; height: 14px; border-radius: 50%; background: var(--modulo-c);"></div>
+                                <strong style="color: var(--modulo-c);">Sistema de Notas:</strong>
+                            </div>
+                            <p style="color: rgba(255, 255, 255, 0.85); font-size: 0.95rem; line-height: 1.5;">
+                                As notas são atribuídas por professores e árbitros com base em técnica, disciplina e Fair-Play. A escala vai de 0 a 10, com 7 sendo a nota mínima para aprovação.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Líderes de Assistências -->
+                <div class="stats-card">
+                    <div class="stats-header">
+                        <i class="fas fa-handshake"></i> Líderes de Assistências
+                    </div>
+                    <div class="stats-content">
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-c);">...</div>
+                                <div class="stat-box-label">Nome</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-c);">...</div>
+                                <div class="stat-box-label">Nome</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-c);">...</div>
+                                <div class="stat-box-label">Nome</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-c);">...</div>
+                                <div class="stat-box-label">Nome</div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: var(--space-4);">
+                            <table class="stats-table">
+                                <thead>
+                                    <tr>
+                                        <th>Pos</th>
+                                        <th>Jogador</th>
+                                        <th>Assistências</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1º</td>
+                                        <td>Yago</td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2º</td>
+                                        <td>Pedro</td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3º</td>
+                                        <td>João Vitor</td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>4º</td>
+                                        <td>Gabriel</td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>5º</td>
+                                        <td>Rafael</td>
+                                        <td>0</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Estatísticas dos Goleiros -->
+                <div class="stats-card">
+                    <div class="stats-header">
+                        <i class="fas fa-shield-alt"></i> Estatísticas dos Goleiros
+                    </div>
+                    <div class="stats-content">
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-c);">0%</div>
+                                <div class="stat-box-label">Defesas</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-c);">0</div>
+                                <div class="stat-box-label">Clean Sheets</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-c);">0.0</div>
+                                <div class="stat-box-label">Gols Sofridos</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-box-value" style="color: var(--modulo-c);">0.0</div>
+                                <div class="stat-box-label">Nota Média</div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: var(--space-4);">
+                            <table class="stats-table">
+                                <thead>
+                                    <tr>
+                                        <th>Pos</th>
+                                        <th>Goleiro</th>
+                                        <th>Defesas</th>
+                                        <th>CS</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1º</td>
+                                        <td>Gabriel Santana</td>
+                                        <td>0%</td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2º</td>
+                                        <td>Vitor</td>
+                                        <td>0%</td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3º</td>
+                                        <td>Mateus</td>
+                                        <td>0%</td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>4º</td>
+                                        <td>Rian</td>
+                                        <td>0%</td>
+                                        <td>0</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Elencos por Turma -->
+            <div class="roster-container">
+                <!-- Elenco 1º Técnico -->
+                <div class="roster-card">
+                    <div class="roster-header" style="background: linear-gradient(135deg, #7209b7, #560bad);">
+                        <i class="fas fa-futbol"></i> 1º Técnico - Futsal
+                    </div>
+                    <div class="roster-content">
+                        <ul class="player-list">
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-c">MS</div>
+                                    <div>
+                                        <span class="player-name">Miguel</span>
+                                        <span class="player-position">Pivo</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">0</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-c">AD</div>
+                                    <div>
+                                        <span class="player-name">André</span>
+                                        <span class="player-position">Ala</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">0</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-c">MT</div>
+                                    <div>
+                                        <span class="player-name">Matheus</span>
+                                        <span class="player-position">Ala</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">0</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-c">CL</div>
+                                    <div>
+                                        <span class="player-name">Carlos</span>
+                                        <span class="player-position">Fixo</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">0</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-c">VT</div>
+                                    <div>
+                                        <span class="player-name">Vitor</span>
+                                        <span class="player-position">Goleiro</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">0</div>
+                            </li>
+                            <li class="player-item" style="background: rgba(0, 0, 0, 0.1);">
+                                <div class="player-info">
+                                    <div class="player-badge" style="background: linear-gradient(135deg, #e63946, #ff6b6b);">FS</div>
+                                    <div>
+                                        <span class="player-name">Carlos</span>
+                                        <span class="player-position">Reserva</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">0</div>
+                            </li>
+                            <li class="player-item" style="background: rgba(0, 0, 0, 0.1);">
+                                <div class="player-info">
+                                    <div class="player-badge" style="background: linear-gradient(135deg, #e63946, #ff6b6b);">MS</div>
+                                    <div>
+                                        <span class="player-name">Lucas</span>
+                                        <span class="player-position">Reserva</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">0</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                            <div class="roster-container">
+                <!-- Elenco 1º Regular -->
+                <div class="roster-card">
+                    <div class="roster-header" style="background: linear-gradient(135deg, #7209b7, #560bad);">
+                        <i class="fas fa-futbol"></i> 1º Regular - Futsal
+                    </div>
+                    <div class="roster-content">
+                        <ul class="player-list">
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-c">LS</div>
+                                    <div>
+                                        <span class="player-name">Luis</span>
+                                        <span class="player-position">Pivô</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">0</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-c">XXX</div>
+                                    <div>
+                                        <span class="player-name">XXX</span>
+                                        <span class="player-position">XXX</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">0</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-c">XXX</div>
+                                    <div>
+                                        <span class="player-name">XXX</span>
+                                        <span class="player-position">XXX</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">0</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-c">CC</div>
+                                    <div>
+                                        <span class="player-name">Keivin</span>
+                                        <span class="player-position">Fixo</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">0</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-c">RN</div>
+                                    <div>
+                                        <span class="player-name">Rian</span>
+                                        <span class="player-position">Goleiro</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">0</div>
+                            </li>
+                            <li class="player-item" style="background: rgba(0, 0, 0, 0.1);">
+                                <div class="player-info">
+                                    <div class="player-badge" style="background: linear-gradient(135deg, #e63946, #ff6b6b);">FS</div>
+                                    <div>
+                                        <span class="player-name">XXX</span>
+                                        <span class="player-position">XXX</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">0</div>
+                            </li>
+                            <li class="player-item" style="background: rgba(0, 0, 0, 0.1);">
+                                <div class="player-info">
+                                    <div class="player-badge" style="background: linear-gradient(135deg, #e63946, #ff6b6b);">MS</div>
+                                    <div>
+                                        <span class="player-name">XXX</span>
+                                        <span class="player-position">XXX</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">0</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Elenco 2º Técnico/Regular -->
+                <div class="roster-card">
+                    <div class="roster-header" style="background: linear-gradient(135deg, #7209b7, #560bad);">
+                        <i class="fas fa-futbol"></i> 2º Reg/Téc - Futsal
+                    </div>
+                    <div class="roster-content">
+                        <ul class="player-list">
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-c">XXX</div>
+                                    <div>
+                                        <span class="player-name">XXX</span>
+                                        <span class="player-position">Pivô</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">0</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-c">XXX</div>
+                                    <div>
+                                        <span class="player-name">XXX</span>
+                                        <span class="player-position">Ala</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">0</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-c">XXX</div>
+                                    <div>
+                                        <span class="player-name">XXX</span>
+                                        <span class="player-position">Ala</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">0</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-c">XXX</div>
+                                    <div>
+                                        <span class="player-name">XXX</span>
+                                        <span class="player-position">Fixo</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">0</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-c">XXX</div>
+                                    <div>
+                                        <span class="player-name">XXX</span>
+                                        <span class="player-position">Goleiro</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">0</div>
+                            </li>
+                            <li class="player-item" style="background: rgba(0, 0, 0, 0.1);">
+                                <div class="player-info">
+                                    <div class="player-badge" style="background: linear-gradient(135deg, #e63946, #ff6b6b);">RG</div>
+                                    <div>
+                                        <span class="player-name">XXX</span>
+                                        <span class="player-position">XXX</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">0</div>
+                            </li>
+                            <li class="player-item" style="background: rgba(0, 0, 0, 0.1);">
+                                <div class="player-info">
+                                    <div class="player-badge" style="background: linear-gradient(135deg, #e63946, #ff6b6b);">ES</div>
+                                    <div>
+                                        <span class="player-name">XXX</span>
+                                        <span class="player-position">XXX</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">0</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Elenco 3º Regular -->
+                <div class="roster-card">
+                    <div class="roster-header" style="background: linear-gradient(135deg, #7209b7, #560bad);">
+                        <i class="fas fa-futbol"></i> 3º Regular - Futsal
+                    </div>
+                    <div class="roster-content">
+                        <ul class="player-list">
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-c">FM</div>
+                                    <div>
+                                        <span class="player-name">José</span>
+                                        <span class="player-position">Pivô</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">0</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-c">GT</div>
+                                    <div>
+                                        <span class="player-name">Gustavo</span>
+                                        <span class="player-position">Ala</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">0</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-c">BR</div>
+                                    <div>
+                                        <span class="player-name">Bereu</span>
+                                        <span class="player-position">Ala</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">0</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-c">RF</div>
+                                    <div>
+                                        <span class="player-name">Rafael</span>
+                                        <span class="player-position">Fixo</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">0</div>
+                            </li>
+                            <li class="player-item">
+                                <div class="player-info">
+                                    <div class="player-badge badge-modulo-c">MT</div>
+                                    <div>
+                                        <span class="player-name">Matheus</span>
+                                        <span class="player-position">Goleiro</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">0</div>
+                            </li>
+                            <li class="player-item" style="background: rgba(0, 0, 0, 0.1);">
+                                <div class="player-info">
+                                    <div class="player-badge" style="background: linear-gradient(135deg, #e63946, #ff6b6b);">VS</div>
+                                    <div>
+                                        <span class="player-name">Walace</span>
+                                        <span class="player-position">Reserva</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">0</div>
+                            </li>
+                            <li class="player-item" style="background: rgba(0, 0, 0, 0.1);">
+                                <div class="player-info">
+                                    <div class="player-badge" style="background: linear-gradient(135deg, #e63946, #ff6b6b);">MP</div>
+                                    <div>
+                                        <span class="player-name">Bryan</span>
+                                        <span class="player-position">Reserva</span>
+                                    </div>
+                                </div>
+                                <div class="player-goals">0</div>
+                                <div class="player-assists">0</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sistema de Notas Detalhadas -->
+        <div class="stats-card" style="margin-top: var(--space-7);">
+            <div class="stats-header">
+                <i class="fas fa-clipboard-list"></i> Sistema de Notas Detalhadas
+            </div>
+            <div class="stats-content">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-5);">
+                    <div>
+                        <h4 style="color: var(--accent); margin: var(--space-4) 0 var(--space-3); display: flex; align-items: center; gap: var(--space-3);">
+                            <i class="fas fa-tachometer-alt"></i> Métricas Técnicas
+                        </h4>
+                        <ul style="list-style: none; padding-left: 0;">
+                            <li style="margin-bottom: var(--space-3); display: flex; align-items: flex-start; gap: var(--space-3);">
+                                <i class="fas fa-circle" style="color: var(--accent); font-size: 0.6rem; margin-top: 0.8rem;"></i>
+                                <span>Precisão de passes (curtos, médios e longos)</span>
+                            </li>
+                            <li style="margin-bottom: var(--space-3); display: flex; align-items: flex-start; gap: var(--space-3);">
+                                <i class="fas fa-circle" style="color: var(--accent); font-size: 0.6rem; margin-top: 0.8rem;"></i>
+                                <span>Finalizações efetivas (gols por chute)</span>
+                            </li>
+                            <li style="margin-bottom: var(--space-3); display: flex; align-items: flex-start; gap: var(--space-3);">
+                                <i class="fas fa-circle" style="color: var(--accent); font-size: 0.6rem; margin-top: 0.8rem;"></i>
+                                <span>Posicionamento tático em diferentes situações</span>
+                            </li>
+                            <li style="margin-bottom: var(--space-3); display: flex; align-items: flex-start; gap: var(--space-3);">
+                                <i class="fas fa-circle" style="color: var(--accent); font-size: 0.6rem; margin-top: 0.8rem;"></i>
+                                <span>Tomada de decisão sob pressão</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--accent); margin: var(--space-4) 0 var(--space-3); display: flex; align-items: center; gap: var(--space-3);">
+                            <i class="fas fa-users"></i> Métricas de Equipe
+                        </h4>
+                        <ul style="list-style: none; padding-left: 0;">
+                            <li style="margin-bottom: var(--space-3); display: flex; align-items: flex-start; gap: var(--space-3);">
+                                <i class="fas fa-circle" style="color: var(--accent); font-size: 0.6rem; margin-top: 0.8rem;"></i>
+                                <span>Cooperação e comunicação entre jogadores</span>
+                            </li>
+                            <li style="margin-bottom: var(--space-3); display: flex; align-items: flex-start; gap: var(--space-3);">
+                                <i class="fas fa-circle" style="color: var(--accent); font-size: 0.6rem; margin-top: 0.8rem;"></i>
+                                <span>Adaptação às estratégias adversárias</span>
+                            </li>
+                            <li style="margin-bottom: var(--space-3); display: flex; align-items: flex-start; gap: var(--space-3);">
+                                <i class="fas fa-circle" style="color: var(--accent); font-size: 0.6rem; margin-top: 0.8rem;"></i>
+                                <span>Resiliência em situações desfavoráveis</span>
+                            </li>
+                            <li style="margin-bottom: var(--space-3); display: flex; align-items: flex-start; gap: var(--space-3);">
+                                <i class="fas fa-circle" style="color: var(--accent); font-size: 0.6rem; margin-top: 0.8rem;"></i>
+                                <span>Respeito às regras e decisões dos árbitros</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div style="background: rgba(76, 201, 240, 0.15); border-radius: 10px; padding: var(--space-4); margin-top: var(--space-5);">
+                    <div style="display: flex; align-items: flex-start; gap: var(--space-4);">
+                        <i class="fas fa-info-circle" style="color: var(--accent); font-size: 1.5rem; margin-top: 3px;"></i>
+                        <div>
+                            <h4 style="color: var(--accent); margin: 0 0 var(--space-3); font-size: 1.2rem;">Como as Notas são Calculadas</h4>
+                            <p style="margin: 0; color: rgba(255, 255, 255, 0.85); line-height: 1.6;">
+                                Cada partida é avaliada por três critérios principais: técnica (50%), disciplina (30%) e Fair-Play (20%). As notas são atribuídas por professores e árbitros imediatamente após cada jogo, com base em observações detalhadas do desempenho individual e coletivo.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="background: rgba(0, 0, 0, 0.1); border-radius: 10px; padding: var(--space-4); margin-top: var(--space-4);">
+                    <p style="margin: 0; color: rgba(255, 255, 255, 0.85);">
+                        Os dados completos estão disponíveis para professores e coordenadores através do painel administrativo. Os jogadores podem solicitar seu relatório individual com análise detalhada e sugestões de melhoria.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Função para alternar entre os módulos
+        document.addEventListener('DOMContentLoaded', function() {
+            const moduleTabs = document.querySelectorAll('.module-tab');
+            const moduleContents = document.querySelectorAll('.module-content');
+            
+            moduleTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remover classe active de todas as abas
+                    moduleTabs.forEach(t => t.classList.remove('active'));
+                    moduleContents.forEach(content => content.classList.remove('active'));
+                    
+                    // Adicionar classe active na aba clicada
+                    this.classList.add('active');
+                    
+                    // Mostrar o conteúdo do módulo selecionado
+                    const module = this.getAttribute('data-module');
+                    document.querySelector(`.module-content[data-module="${module}"]`).classList.add('active');
+                });
+            });
+            
+            // Sistema de elenco - quando clicar no chaveamento (simulação)
+            document.querySelectorAll('.roster-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const team = this.querySelector('.roster-header').textContent;
+                    alert(`Elenco selecionado: ${team}. Este é um exemplo de como o sistema funcionará quando integrado ao chaveamento.`);
+                });
+            });
+            
+            // Filtros por turma
+            document.querySelectorAll('.filter-select').forEach(select => {
+                select.addEventListener('change', function() {
+                    const module = this.id.split('-')[2];
+                    const team = document.getElementById(`filter-team-${module}`).value;
+                    const sport = document.getElementById(`filter-sport-${module}`).value;
+                    const type = document.getElementById(`filter-type-${module}`).value;
+                    
+                    console.log(`Filtros aplicados - Módulo ${module.toUpperCase()}: Turma=${team}, Modalidade=${sport}, Tipo=${type}`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
